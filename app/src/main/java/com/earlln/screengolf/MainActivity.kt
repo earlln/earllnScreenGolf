@@ -1,5 +1,6 @@
 package com.earlln.screengolf
 
+import com.earlln.screengolf.update.UpdateHook
 import android.content.Intent
 import android.os.Bundle
 import android.util.TypedValue
@@ -32,6 +33,7 @@ class MainActivity : AppCompatActivity() {
         b = ActivityMainBinding.inflate(layoutInflater)
         setContentView(b.root)
         fitSystemBars()
+        UpdateHook.onCreate(this) // 테스트 빌드만: 새 테스트 APK 확인
 
         // 어느 버전이 깔려 있는지 바로 알 수 있게 타이틀 옆에 표시한다.
         versionName()?.let { b.tvVersion.text = "v$it" }
@@ -60,6 +62,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        UpdateHook.onResume(this)
         members = MemberStore.load(this)
         food = Prefs.loadFood(this)
         selectedRooms = Prefs.loadSelectedRooms(this)
